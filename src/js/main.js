@@ -268,11 +268,59 @@ contactInput?.addEventListener("input", () => {
   }
 });
 
-// Форма заявки — простая обработка (без бэкенда)
+// Форма заявки — отправка через WordPress.
 const requestForm = document.querySelector(".request__form");
+let requestPending = false;
 
-requestForm?.addEventListener("submit", (e) => {
+// Создаём служебные элементы и для уже установленной версии HTML-шаблона.
+if (requestForm && !requestForm.querySelector(".request__status")) {
+  const status = document.createElement("p");
+  status.className = "request__status";
+  status.setAttribute("role", "status");
+  status.setAttribute("aria-live", "polite");
+  status.setAttribute("aria-atomic", "true");
+  status.hidden = true;
+  requestForm.append(status);
+}
+if (requestForm && !requestForm.elements.namedItem("company")) {
+  const trap = document.createElement("div");
+  trap.hidden = true;
+  const input = document.createElement("input");
+  input.type = "text";
+  input.name = "company";
+  input.autocomplete = "off";
+  input.tabIndex = -1;
+  trap.append(input);
+  requestForm.append(trap);
+}
+
+function requestStatus(message, state = "error") {
+  const status = requestForm?.querySelector(".request__status");
+  if (!status) return;
+  status.textContent = message;
+  status.hidden = !message;
+  status.style.color = state === "success" ? "#008613" : "#B70000";
+}
+
+async function requestResponse(response) {
+  let result;
+  try {
+    result = await response.json();
+  } catch {
+    throw new Error("Не удалось подтвердить отправку. Попробуйте позже или свяжитесь с нами через контакты рядом.");
+  }
+  if (!response.ok || result?.success !== true) {
+    const error = new Error(result?.data?.message || "Не удалось отправить заявку. Попробуйте позже.");
+    error.fields = Array.isArray(result?.data?.fields) ? result.data.fields : [];
+    throw error;
+  }
+  return result.data;
+}
+
+requestForm?.addEventListener("submit", async (e) => {
   e.preventDefault();
+  if (requestPending) return;
+  requestStatus("");
 
   const fields = requestForm.querySelectorAll("input, textarea");
   let firstInvalid = null;
@@ -289,14 +337,60 @@ requestForm?.addEventListener("submit", (e) => {
   });
 
   if (firstInvalid) {
+    requestStatus("Проверьте заполнение обязательных полей.");
     firstInvalid.focus();
     return;
   }
 
+  const ajaxUrl = window.uikitRequest?.ajaxUrl;
+  if (!ajaxUrl) {
+    requestStatus("Не удалось отправить заявку. Свяжитесь с нами через контакты рядом.");
+    return;
+  }
+  const data = new FormData(requestForm);
+  data.set("action", "uikit_submit_request");
+  data.set("contact_method", document.querySelector(".request__tab.is-active")?.dataset.contact || "telegram");
   const btn = requestForm.querySelector(".request__submit");
-  btn.textContent = "Заявка отправлена  ✓";
-  btn.disabled = true;
-  requestForm.reset();
+  const buttonLabel = btn.textContent;
+  const controls = [...new Set([...requestForm.elements, ...requestTabs])];
+  const disabledStates = controls.map(control => control.disabled);
+  controls.forEach(control => { control.disabled = true; });
+  requestPending = true;
+  requestForm.setAttribute("aria-busy", "true");
+  btn.textContent = "Отправляем…";
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 20000);
+  let sent = false;
+
+  try {
+    const options = { method: "POST", credentials: "same-origin", cache: "no-store", signal: controller.signal };
+    const token = await requestResponse(await fetch(ajaxUrl, {
+      ...options, body: new URLSearchParams({ action: "uikit_request_token" }),
+    }));
+    if (typeof token?.nonce !== "string" || !token.nonce) throw new Error("Не удалось проверить запрос. Повторите отправку.");
+    data.set("nonce", token.nonce);
+    const result = await requestResponse(await fetch(ajaxUrl, { ...options, body: data }));
+    sent = true;
+    requestForm.reset();
+    requestStatus(result?.message || "Заявка отправлена. Мы свяжемся с вами в ближайшее время.", "success");
+  } catch (error) {
+    requestStatus(error.name === "AbortError"
+      ? "Не удалось подтвердить отправку. Попробуйте позже или свяжитесь с нами через контакты рядом."
+      : error instanceof TypeError
+        ? "Не удалось связаться с сервером. Проверьте соединение и попробуйте ещё раз."
+        : error.message);
+    const invalidFields = (error.fields || []).map(name => requestForm.elements.namedItem(name)).filter(Boolean);
+    invalidFields.forEach(field => field.setAttribute("aria-invalid", "true"));
+    firstInvalid = invalidFields[0];
+  } finally {
+    clearTimeout(timeout);
+    controls.forEach((control, index) => { control.disabled = disabledStates[index]; });
+    requestPending = false;
+    requestForm.removeAttribute("aria-busy");
+    btn.textContent = buttonLabel;
+  }
+  if (sent) requestTabs[0]?.click();
+  else firstInvalid?.focus();
 });
 
 requestForm?.addEventListener("input", (e) => {

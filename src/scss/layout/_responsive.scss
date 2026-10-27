@@ -840,6 +840,8 @@
   }
   .familiar__tabs {
     margin-bottom: 24px;
+    margin-inline: -16px;
+    padding-inline: 16px;
   }
   .request__socials, .familiar__tabs {
     gap: 12px;

@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:wordpress": "npm run build && node scripts/build-wordpress.mjs",
     "img": "node scripts/convert-images.mjs",
     "preview": "vite preview"
   },
