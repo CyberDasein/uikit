@@ -4,17 +4,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Доработка сайтов: дизайн, скорость и адаптив — UI-KIT</title>
+  <title>Преображение сайтов — исправление ошибок и редизайн | UI-KIT</title>
   <meta name="description"
-    content="UI-KIT: исправляем ошибки на сайтах, обновляем дизайн, ускоряем загрузку и улучшаем мобильную версию. Начните с бесплатного аудита вашего сайта." />
+    content="Доработка сайтов: исправление ошибок, редизайн, ускорение загрузки и мобильная адаптация. Правки от 1 500 ₽. Бесплатный аудит сайта от команды UI-KIT." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://ui-kit.ru/" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ru_RU" />
   <meta property="og:site_name" content="UI-KIT" />
-  <meta property="og:title" content="Доработка сайтов: дизайн, скорость и адаптив — UI-KIT" />
+  <meta property="og:title" content="Преображение сайтов — исправление ошибок и редизайн | UI-KIT" />
   <meta property="og:description"
     content="Исправляем ошибки, обновляем дизайн и ускоряем сайты. Получите бесплатный аудит и узнайте, что можно улучшить." />
-  <meta property="og:url" content="/" />
-  <meta property="og:image" content="/social-preview.jpg" />
+  <meta property="og:url" content="https://ui-kit.ru/" />
+  <meta property="og:image" content="https://ui-kit.ru/social-preview.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -23,7 +25,46 @@
   <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" sizes="180x180" />
   <meta name="theme-color" content="#015aff" />
+  <link rel="preload" href="/fonts/Manrope.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="preload" href="/fonts/Unbounded-ExtraBold.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="stylesheet" href="/scss/main.scss" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://ui-kit.ru/#organization",
+          "name": "UI-KIT",
+          "url": "https://ui-kit.ru/",
+          "logo": "https://ui-kit.ru/apple-touch-icon.png",
+          "email": "ui-kit@mail.ru",
+          "sameAs": [
+            "https://t.me/ui_kit_work_site",
+            "https://vk.ru/ui-kit"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://ui-kit.ru/#website",
+          "name": "UI-KIT",
+          "url": "https://ui-kit.ru/",
+          "inLanguage": "ru-RU",
+          "publisher": { "@id": "https://ui-kit.ru/#organization" }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://ui-kit.ru/#service",
+          "name": "Доработка сайтов",
+          "serviceType": "Исправление ошибок, редизайн, ускорение загрузки и мобильная адаптация сайтов",
+          "description": "Исправляем ошибки на сайтах, обновляем дизайн, ускоряем загрузку и улучшаем мобильную версию. Бесплатный аудит перед началом работ.",
+          "url": "https://ui-kit.ru/",
+          "mainEntityOfPage": "https://ui-kit.ru/",
+          "provider": { "@id": "https://ui-kit.ru/#organization" }
+        }
+      ]
+    }
+  </script>
 </head>
 
 <body>
@@ -32,9 +73,9 @@
     <div class="container">
       <div class="header__inner">
         <a href="/" class="header__logo">
-          <img src="./img/logo.svg" alt="Logo" />
+          <img src="./img/logo.svg" alt="UI-KIT — главная" width="153" height="38" />
         </a>
-        <nav class="nav" id="header-nav">
+        <nav class="nav" id="header-nav" aria-label="Основная навигация">
           <a href="#problems">Что мы решаем</a>
           <a href="#examples">Ошибки сайта</a>
           <a href="#steps">Этапы работы</a>
@@ -56,15 +97,16 @@
     </div>
   </header>
 
+  <main id="main-content">
   <!-- hero -->
   <section id="hero" class="hero">
     <div class="container">
       <h1 class="hero__title">
-        Преображаем сайты: делаем их быстрее, красивее и удобнее
+        Преображение сайтов: делаем их быстрее, красивее и удобнее
       </h1>
       <p class="hero__subtitle">
         Исправляем ошибки, ускоряем загрузку, делаем интерфейс удобным, <br />
-        современным и привлекательным, Чтобы принести вашему сайту больше
+        современным и привлекательным, чтобы принести вашему сайту больше
         заявок.
       </p>
       <a class="btn btn--primary" href="#request">Получить бесплатный аудит</a>
@@ -72,25 +114,25 @@
     </div>
     <div class="hero-animated-items">
       <div class="hero-animated-item item-1">
-        <img src="./img/hero-item-1.webp" alt="" />
+        <img src="./img/hero-item-1.webp" alt="" width="164" height="156" />
       </div>
       <div class="hero-animated-item item-2">
-        <img src="./img/hero-item-7.webp" alt="" />
+        <img src="./img/hero-item-7.webp" alt="" width="164" height="156" />
       </div>
       <div class="hero-animated-item item-3">
-        <img src="./img/hero-item-3.webp" alt="" />
+        <img src="./img/hero-item-3.webp" alt="" width="164" height="156" />
       </div>
       <div class="hero-animated-item item-4">
-        <img src="./img/hero-item-6.webp" alt="" />
+        <img src="./img/hero-item-6.webp" alt="" width="164" height="156" />
       </div>
       <div class="hero-animated-item item-5">
-        <img src="./img/hero-item-5.webp" alt="" />
+        <img src="./img/hero-item-5.webp" alt="" width="164" height="156" />
       </div>
       <div class="hero-animated-item item-6">
-        <img src="./img/hero-item-4.webp" alt="" />
+        <img src="./img/hero-item-4.webp" alt="" width="164" height="156" />
       </div>
       <div class="hero-animated-item item-7">
-        <img src="./img/hero-item-2.webp" alt="" />
+        <img src="./img/hero-item-2.webp" alt="" width="164" height="156" />
       </div>
     </div>
     <div class="animated-area">
@@ -115,7 +157,7 @@
         <div class="problem-card">
           <div class="problem-card__tag">
             <span>Ошибки верстки</span>
-            <img loading="lazy" decoding="async" src="./img/Code.svg" alt="code">
+            <img loading="lazy" decoding="async" src="./img/Code.svg" alt="" width="32" height="32">
           </div>
           <h3 class="problem-card__heading">Кривые блоки<br />и отступы</h3>
           <ul class="problem-card__list">
@@ -130,7 +172,7 @@
         <div class="problem-card">
           <div class="problem-card__tag">
             <span>Слабый UI/UX-дизайн</span>
-            <img loading="lazy" decoding="async" src="./img/Image.svg" alt="design">
+            <img loading="lazy" decoding="async" src="./img/Image.svg" alt="" width="32" height="32">
           </div>
           <h3 class="problem-card__heading">
             Проблемы с визуалом<br />и стилем
@@ -152,7 +194,7 @@
         <div class="problem-card">
           <div class="problem-card__tag">
             <span>Потери скорости загрузки</span>
-            <img loading="lazy" decoding="async" src="./img/Loader.svg" alt="load">
+            <img loading="lazy" decoding="async" src="./img/Loader.svg" alt="" width="32" height="32">
           </div>
           <h3 class="problem-card__heading">Медленная работа<br />сайта</h3>
           <ul class="problem-card__list">
@@ -168,7 +210,7 @@
         <div class="problem-card">
           <div class="problem-card__tag">
             <span>Проблемы с текстом и читаемостью</span>
-            <img loading="lazy" decoding="async" src="./img/TextT.svg" alt="text">
+            <img loading="lazy" decoding="async" src="./img/TextT.svg" alt="" width="32" height="32">
           </div>
           <h3 class="problem-card__heading">Плохой контент<br />и шрифты</h3>
           <ul class="problem-card__list">
@@ -248,7 +290,7 @@
                 <img loading="lazy" decoding="async" src="./img/tab-bad.svg" alt="" width="24" height="24" />
               </div>
               <div class="familiar-compare__frame familiar-compare__frame--bad">
-                <img loading="lazy" decoding="async" src="./img/text-bad.webp" alt="Пример плохой вёрстки с длинным текстом" />
+                <img loading="lazy" decoding="async" src="./img/text-bad.webp" alt="Пример плохой вёрстки с длинным текстом" width="575" height="575" />
               </div>
             </div>
             <div class="familiar-compare">
@@ -257,7 +299,7 @@
                 <img loading="lazy" decoding="async" src="./img/tab-good.svg" alt="" width="24" height="24" />
               </div>
               <div class="familiar-compare__frame familiar-compare__frame--good">
-                <img loading="lazy" decoding="async" src="./img/text-good.webp" alt="Пример хорошей вёрстки с текстом" />
+                <img loading="lazy" decoding="async" src="./img/text-good.webp" alt="Пример хорошей вёрстки с текстом" width="575" height="575" />
               </div>
             </div>
           </div>
@@ -282,7 +324,7 @@
                 <img loading="lazy" decoding="async" src="./img/tab-bad.svg" alt="" width="24" height="24" />
               </div>
               <div class="familiar-compare__frame familiar-compare__frame--bad">
-                <img loading="lazy" decoding="async" src="./img/text-bg-bad.webp" alt="Пример плохого текста и фона" />
+                <img loading="lazy" decoding="async" src="./img/text-bg-bad.webp" alt="Пример плохого текста и фона" width="575" height="575" />
               </div>
             </div>
             <div class="familiar-compare">
@@ -291,7 +333,7 @@
                 <img loading="lazy" decoding="async" src="./img/tab-good.svg" alt="" width="24" height="24" />
               </div>
               <div class="familiar-compare__frame familiar-compare__frame--good">
-                <img loading="lazy" decoding="async" src="./img/text-bg-good.webp" alt="Пример хорошего текста и фона" />
+                <img loading="lazy" decoding="async" src="./img/text-bg-good.webp" alt="Пример хорошего текста и фона" width="766" height="766" />
               </div>
             </div>
           </div>
@@ -315,7 +357,7 @@
                 <img loading="lazy" decoding="async" src="./img/tab-bad.svg" alt="" width="24" height="24" />
               </div>
               <div class="familiar-compare__frame familiar-compare__frame--bad">
-                <img loading="lazy" decoding="async" src="./img/padding-bad.webp" alt="Пример плохих отступов и сетки" />
+                <img loading="lazy" decoding="async" src="./img/padding-bad.webp" alt="Пример плохих отступов и сетки" width="766" height="766" />
               </div>
             </div>
             <div class="familiar-compare">
@@ -324,7 +366,7 @@
                 <img loading="lazy" decoding="async" src="./img/tab-good.svg" alt="" width="24" height="24" />
               </div>
               <div class="familiar-compare__frame familiar-compare__frame--good">
-                <img loading="lazy" decoding="async" src="./img/padding-good.webp" alt="Пример хороших отступов и сетки" />
+                <img loading="lazy" decoding="async" src="./img/padding-good.webp" alt="Пример хороших отступов и сетки" width="766" height="766" />
               </div>
             </div>
           </div>
@@ -350,7 +392,7 @@
                 <img loading="lazy" decoding="async" src="./img/tab-bad.svg" alt="" width="24" height="24" />
               </div>
               <div class="familiar-compare__frame familiar-compare__frame--bad">
-                <img loading="lazy" decoding="async" src="./img/01-text-bad.webp" alt="Пример перегруженного текстом блока" />
+                <img loading="lazy" decoding="async" src="./img/01-text-bad.webp" alt="Пример перегруженного текстом блока" width="602" height="642" />
               </div>
             </div>
             <div class="familiar-compare">
@@ -359,7 +401,7 @@
                 <img loading="lazy" decoding="async" src="./img/tab-good.svg" alt="" width="24" height="24" />
               </div>
               <div class="familiar-compare__frame familiar-compare__frame--good">
-                <img loading="lazy" decoding="async" src="./img/01-text-good.webp" alt="Пример аккуратного блока с текстом" />
+                <img loading="lazy" decoding="async" src="./img/01-text-good.webp" alt="Пример аккуратного блока с текстом" width="612" height="642" />
               </div>
             </div>
           </div>
@@ -384,7 +426,7 @@
                 <img loading="lazy" decoding="async" src="./img/tab-bad.svg" alt="" width="24" height="24" />
               </div>
               <div class="familiar-compare__frame familiar-compare__frame--bad">
-                <img loading="lazy" decoding="async" src="./img/form-bad.webp" alt="Пример неудобной формы заявки" />
+                <img loading="lazy" decoding="async" src="./img/form-bad.webp" alt="Пример неудобной формы заявки" width="766" height="766" />
               </div>
             </div>
             <div class="familiar-compare">
@@ -393,7 +435,7 @@
                 <img loading="lazy" decoding="async" src="./img/tab-good.svg" alt="" width="24" height="24" />
               </div>
               <div class="familiar-compare__frame familiar-compare__frame--good">
-                <img loading="lazy" decoding="async" src="./img/form-good.webp" alt="Пример удобной формы заявки" />
+                <img loading="lazy" decoding="async" src="./img/form-good.webp" alt="Пример удобной формы заявки" width="766" height="766" />
               </div>
             </div>
           </div>
@@ -419,7 +461,7 @@
                 <img loading="lazy" decoding="async" src="./img/tab-bad.svg" alt="" width="24" height="24" />
               </div>
               <div class="familiar-compare__frame familiar-compare__frame--bad">
-                <img loading="lazy" decoding="async" src="./img/02-footer-bad.webp" alt="Пример устаревшего года в подвале" />
+                <img loading="lazy" decoding="async" src="./img/02-footer-bad.webp" alt="Пример устаревшего года в подвале" width="595" height="591" />
               </div>
             </div>
             <div class="familiar-compare">
@@ -428,7 +470,7 @@
                 <img loading="lazy" decoding="async" src="./img/tab-good.svg" alt="" width="24" height="24" />
               </div>
               <div class="familiar-compare__frame familiar-compare__frame--good">
-                <img loading="lazy" decoding="async" src="./img/02-footer-good.webp" alt="Пример актуального года в подвале" />
+                <img loading="lazy" decoding="async" src="./img/02-footer-good.webp" alt="Пример актуального года в подвале" width="596" height="591" />
               </div>
             </div>
           </div>
@@ -454,7 +496,7 @@
                 <img loading="lazy" decoding="async" src="./img/tab-bad.svg" alt="" width="24" height="24" />
               </div>
               <div class="familiar-compare__frame familiar-compare__frame--bad">
-                <img loading="lazy" decoding="async" src="./img/03-design-bad.webp" alt="Пример устаревшего дизайна" />
+                <img loading="lazy" decoding="async" src="./img/03-design-bad.webp" alt="Пример устаревшего дизайна" width="635" height="610" />
               </div>
             </div>
             <div class="familiar-compare">
@@ -463,7 +505,7 @@
                 <img loading="lazy" decoding="async" src="./img/tab-good.svg" alt="" width="24" height="24" />
               </div>
               <div class="familiar-compare__frame familiar-compare__frame--good">
-                <img loading="lazy" decoding="async" src="./img/03-design-good.webp" alt="Пример современного дизайна" />
+                <img loading="lazy" decoding="async" src="./img/03-design-good.webp" alt="Пример современного дизайна" width="631" height="610" />
               </div>
             </div>
           </div>
@@ -489,7 +531,7 @@
                 <img loading="lazy" decoding="async" src="./img/tab-bad.svg" alt="" width="24" height="24" />
               </div>
               <div class="familiar-compare__frame familiar-compare__frame--bad">
-                <img loading="lazy" decoding="async" src="./img/04-style-bad.webp" alt="Пример отсутствия стиля" />
+                <img loading="lazy" decoding="async" src="./img/04-style-bad.webp" alt="Пример отсутствия стиля" width="618" height="663" />
               </div>
             </div>
             <div class="familiar-compare">
@@ -498,7 +540,7 @@
                 <img loading="lazy" decoding="async" src="./img/tab-good.svg" alt="" width="24" height="24" />
               </div>
               <div class="familiar-compare__frame familiar-compare__frame--good">
-                <img loading="lazy" decoding="async" src="./img/04-style-good.webp" alt="Пример единого стиля" />
+                <img loading="lazy" decoding="async" src="./img/04-style-good.webp" alt="Пример единого стиля" width="612" height="663" />
               </div>
             </div>
           </div>
@@ -524,7 +566,7 @@
                 <img loading="lazy" decoding="async" src="./img/tab-bad.svg" alt="" width="24" height="24" />
               </div>
               <div class="familiar-compare__frame familiar-compare__frame--bad">
-                <img loading="lazy" decoding="async" src="./img/05-buttons-bad.webp" alt="Пример мелких кнопок и иконок" />
+                <img loading="lazy" decoding="async" src="./img/05-buttons-bad.webp" alt="Пример мелких кнопок и иконок" width="614" height="602" />
               </div>
             </div>
             <div class="familiar-compare">
@@ -533,7 +575,7 @@
                 <img loading="lazy" decoding="async" src="./img/tab-good.svg" alt="" width="24" height="24" />
               </div>
               <div class="familiar-compare__frame familiar-compare__frame--good">
-                <img loading="lazy" decoding="async" src="./img/05-buttons-good.webp" alt="Пример крупных кнопок и иконок" />
+                <img loading="lazy" decoding="async" src="./img/05-buttons-good.webp" alt="Пример крупных кнопок и иконок" width="631" height="602" />
               </div>
             </div>
           </div>
@@ -559,7 +601,7 @@
                 <img loading="lazy" decoding="async" src="./img/tab-bad.svg" alt="" width="24" height="24" />
               </div>
               <div class="familiar-compare__frame familiar-compare__frame--bad">
-                <img loading="lazy" decoding="async" src="./img/06-video-bad.webp" alt="Пример неработающего видео" />
+                <img loading="lazy" decoding="async" src="./img/06-video-bad.webp" alt="Пример неработающего видео" width="620" height="604" />
               </div>
             </div>
             <div class="familiar-compare">
@@ -568,7 +610,7 @@
                 <img loading="lazy" decoding="async" src="./img/tab-good.svg" alt="" width="24" height="24" />
               </div>
               <div class="familiar-compare__frame familiar-compare__frame--good">
-                <img loading="lazy" decoding="async" src="./img/06-video-good.webp" alt="Пример работающего видео" />
+                <img loading="lazy" decoding="async" src="./img/06-video-good.webp" alt="Пример работающего видео" width="629" height="604" />
               </div>
             </div>
           </div>
@@ -594,7 +636,7 @@
                 <img loading="lazy" decoding="async" src="./img/tab-bad.svg" alt="" width="24" height="24" />
               </div>
               <div class="familiar-compare__frame familiar-compare__frame--bad">
-                <img loading="lazy" decoding="async" src="./img/07-logo-bad.webp" alt="Пример устаревшего логотипа" />
+                <img loading="lazy" decoding="async" src="./img/07-logo-bad.webp" alt="Пример устаревшего логотипа" width="650" height="609" />
               </div>
             </div>
             <div class="familiar-compare">
@@ -603,7 +645,7 @@
                 <img loading="lazy" decoding="async" src="./img/tab-good.svg" alt="" width="24" height="24" />
               </div>
               <div class="familiar-compare__frame familiar-compare__frame--good">
-                <img loading="lazy" decoding="async" src="./img/07-logo-good.webp" alt="Пример современного логотипа" />
+                <img loading="lazy" decoding="async" src="./img/07-logo-good.webp" alt="Пример современного логотипа" width="654" height="609" />
               </div>
             </div>
           </div>
@@ -694,7 +736,7 @@
             не дожидаются загрузки, не могут найти кнопку заказа или нужную им информацию. <br> Деньги улетают в трубу.
           </p>
           <div class="profit-card__img">
-            <img loading="lazy" decoding="async" src="./img/img-reason-6.webp" alt="">
+            <img loading="lazy" decoding="async" src="./img/img-reason-6.webp" alt="" width="524" height="420">
           </div>
         </div>
         <div class="profit-card">
@@ -705,7 +747,7 @@
             и дешёвой графикой, ваш продукт автоматически будет восприниматься пользователями как низкосортный.
           </p>
           <div class="profit-card__img">
-            <img loading="lazy" decoding="async" src="./img/img-reason-5.webp" alt="">
+            <img loading="lazy" decoding="async" src="./img/img-reason-5.webp" alt="" width="524" height="420">
           </div>
         </div>
         <div class="profit-card">
@@ -716,7 +758,7 @@
             совершить повторную покупку.
           </p>
           <div class="profit-card__img">
-            <img loading="lazy" decoding="async" src="./img/img-reason-4.webp" alt="">
+            <img loading="lazy" decoding="async" src="./img/img-reason-4.webp" alt="" width="524" height="435">
           </div>
         </div>
         <div class="profit-card">
@@ -726,7 +768,7 @@
             Он закроет вкладку и уйдёт на аккуратный, быстрый сайт конкурента, где все покупается в один клик.
           </p>
           <div class="profit-card__img">
-            <img loading="lazy" decoding="async" src="./img/img-reason-3.webp" alt="">
+            <img loading="lazy" decoding="async" src="./img/img-reason-3.webp" alt="" width="524" height="486">
           </div>
         </div>
         <div class="profit-card">
@@ -737,7 +779,7 @@
             платёжеспособной аудитории.
           </p>
           <div class="profit-card__img">
-            <img loading="lazy" decoding="async" src="./img/img-reason-2.webp" alt="">
+            <img loading="lazy" decoding="async" src="./img/img-reason-2.webp" alt="" width="524" height="435">
           </div>
         </div>
         <div class="profit-card">
@@ -748,7 +790,7 @@
             в мессенджеры. Вы платите сотруднику за рутину, которую должен делать сайт.
           </p>
           <div class="profit-card__img">
-            <img loading="lazy" decoding="async" src="./img/img-reason-1.webp" alt="">
+            <img loading="lazy" decoding="async" src="./img/img-reason-1.webp" alt="" width="524" height="435">
           </div>
         </div>
       </div>
@@ -767,7 +809,7 @@
             <p class="step-card__text">Изучаем сайт, находим ошибки и согласуем с вами список необходимых доработок, сроки и стоимость до начала работ.</p>
           </div>
           <div class="step-card__icon">
-            <img loading="lazy" decoding="async" src="./img/Search-icon.svg" alt="">
+            <img loading="lazy" decoding="async" src="./img/Search-icon.svg" alt="" width="64" height="64">
           </div>
         </li>
         <li class="step-card">
@@ -776,7 +818,7 @@
             <p class="step-card__text">Обсуждаем приоритеты и подбираем решение под вашу задачу. Если нужно, подготовим варианты текста и дизайна до внесения изменений.</p>
           </div>
           <div class="step-card__icon">
-            <img loading="lazy" decoding="async" src="./img/Image-icon.svg" alt="">
+            <img loading="lazy" decoding="async" src="./img/Image-icon.svg" alt="" width="64" height="64">
           </div>
         </li>
         <li class="step-card">
@@ -785,7 +827,7 @@
             <p class="step-card__text">Вносим согласованные изменения в код и контент, сохраняя работоспособность сайта и его стиль.</p>
           </div>
           <div class="step-card__icon">
-            <img loading="lazy" decoding="async" src="./img/Code-icon.svg" alt="">
+            <img loading="lazy" decoding="async" src="./img/Code-icon.svg" alt="" width="64" height="64">
           </div>
         </li>
         <li class="step-card">
@@ -794,7 +836,7 @@
             <p class="step-card__text">Проверяем результат на компьютерах и смартфонах, исправляем обнаруженные недочёты и передаём вам готовые изменения.</p>
           </div>
           <div class="step-card__icon">
-            <img loading="lazy" decoding="async" src="./img/lucide_rocket.svg" alt="">
+            <img loading="lazy" decoding="async" src="./img/lucide_rocket.svg" alt="" width="64" height="64">
           </div>
         </li>
       </ol>
@@ -836,13 +878,13 @@
             настроили отступы или ускорили код. Большинство точечных правок сдаём в день обращения.
           </p>
           <div class="why-card__media">
-            <img loading="lazy" decoding="async" src="./img/why-we-1.webp" alt="">
+            <img loading="lazy" decoding="async" src="./img/why-we-1.webp" alt="" width="349" height="280">
           </div>
         </div>
 
         <div class="why-card">
           <div class="why-card__media">
-            <img loading="lazy" decoding="async" src="./img/why-we-2.webp" alt="">
+            <img loading="lazy" decoding="async" src="./img/why-we-2.webp" alt="" width="349" height="280">
           </div>
           <h3 class="why-card__title">Без переплат<br />за новый сайт</h3>
           <p class="why-card__text">
@@ -853,7 +895,7 @@
 
         <div class="why-card">
           <div class="why-card__media">
-            <img loading="lazy" decoding="async" src="./img/why-we-3.webp" alt="">
+            <img loading="lazy" decoding="async" src="./img/why-we-3.webp" alt="" width="349" height="280">
           </div>
           <h3 class="why-card__title">Не мучаем вас<br />техзаданиями</h3>
           <p class="why-card__text">
@@ -869,13 +911,13 @@
             переплат или внезапных наценок. Вы платите только за конкретный результат.
           </p>
           <div class="why-card__media">
-            <img loading="lazy" decoding="async" src="./img/why-we-4.webp" alt="">
+            <img loading="lazy" decoding="async" src="./img/why-we-4.webp" alt="" width="349" height="280">
           </div>
         </div>
 
         <div class="why-card">
           <div class="why-card__media">
-            <img loading="lazy" decoding="async" src="./img/why-we-5.webp" alt="">
+            <img loading="lazy" decoding="async" src="./img/why-we-5.webp" alt="" width="349" height="280">
           </div>
           <h3 class="why-card__title">Синергия кода<br />и дизайна</h3>
           <p class="why-card__text">
@@ -1182,13 +1224,15 @@
     </div>
   </section>
 
+  </main>
+
   <!-- contacts / footer -->
   <footer id="contacts" class="footer">
     <div class="container">
       <div class="footer__top">
         <div class="footer__col">
           <a href="/" class="footer__logo">
-            <img loading="lazy" decoding="async" src="./img/uikit-logo-footer.svg" alt="UI-KIT" />
+            <img loading="lazy" decoding="async" src="./img/uikit-logo-footer.svg" alt="UI-KIT" width="200" height="50" />
           </a>
           <p class="footer__desc">
             Исправляем ошибки на сайтах, ускоряем загрузку, делаем интерфейс
@@ -1198,17 +1242,17 @@
           <p class="footer__hours">С заботой о вашем бизнесе</p>
           <div class="our-photo">
             <div class="our-photo_item">
-              <img src="./img/alex.webp" alt="Alex">
+              <img loading="lazy" decoding="async" src="./img/alex.webp" alt="Алексей — команда UI-KIT" width="136" height="136">
             </div>
             <div class="our-photo_item">
-              <img src="./img/kate.webp" alt="Kate">
+              <img loading="lazy" decoding="async" src="./img/kate.webp" alt="Екатерина — команда UI-KIT" width="136" height="136">
             </div>
             <div class="our-photo_text">
               Наша команда
             </div>
           </div>
         </div>
-        <nav class="footer__nav">
+        <nav class="footer__nav" aria-label="Навигация в подвале">
           <a href="#problems">Какие проблемы решаем</a>
           <a href="#examples">Типичные ошибки сайта</a>
           <a href="#profit">Почему теряете прибыль</a>

@@ -195,7 +195,7 @@
     height: 100%;
   }
   .hero__title {
-    font-size: clamp(32px, 6vw, 52px);
+    font-size: clamp(32px, 6vw, 42px);
     margin-bottom: 28px;
   }
 
@@ -837,6 +837,9 @@
   }
   .request__social--wide {
     width: auto;
+  }
+  .familiar__tabs {
+    margin-bottom: 24px;
   }
   .request__socials, .familiar__tabs {
     gap: 12px;

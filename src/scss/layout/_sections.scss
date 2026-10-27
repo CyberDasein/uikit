@@ -16,20 +16,24 @@ body {}
   padding-top: 70px;
   text-align: center;
   height: calc(100vh - 114px);
-  // background-image: url("../img/blur.svg");
-  // background-repeat: no-repeat;
-  // background-position: center bottom;
   overflow: hidden;
 
   &__title {
     font-size: 52px;
-    margin-bottom: 38px;
+    margin-bottom: 28px;
+
+    @media (max-width: 1366px) {
+      font-size: 48px;
+    }
+    @media (max-width: 1024px) {
+      font-size: 42px;
+    }
   }
 
   &__subtitle {
     font-size: 18px;
     font-weight: 500;
-    margin-bottom: 24px;
+    margin-bottom: 52px;
   }
 
   .btn {
@@ -73,16 +77,19 @@ body {}
       @media (max-width: 1440px) {
         max-width: 110px;
       }
-
+      @media (max-width: 1366px) {
+        max-width: 90px;
+      }
       @for $i from 1 through 7 {
         &.item-#{$i} {
           top: list.nth((70%, 50%, 40%, 30%, 40%, 50%, 70%), $i);
           animation-delay: #{$i * 0.22}s;
         }
       }
-
     }
-
+    @media (max-width: 1366px) {
+      bottom: -56px;
+    }
     @media (max-width: 1024px) {
       display: none
     }

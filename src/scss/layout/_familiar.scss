@@ -41,8 +41,12 @@
     transition: all 0.2s ease;
 
     &:hover {
-      background: $palette-black;
-      color: $palette-white;
+      background: #DCDFE9;
+      color: $palette-black;
+    }
+
+    &:active {
+      background: #9BA1B1;
     }
 
     &.is-active {

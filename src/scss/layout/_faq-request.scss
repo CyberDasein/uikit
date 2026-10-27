@@ -220,9 +220,14 @@
     transition: all 0.2s ease;
 
     &:hover {
-      background: $palette-lavender-light;
+      background: #DCDFE9;
+      color: $palette-black;
     }
 
+    &:active {
+      background: #9BA1B1;
+    }
+    
     &.is-active {
       background: $palette-black;
       color: $palette-white;
@@ -261,7 +266,8 @@
     display: flex;
     gap: 10px;
     font-size: 12px;
-    margin-top: 24px;
+    // Вместе с gap формы получается 24px перед согласием.
+    margin-top: 8px;
     color: $palette-gray;
     cursor: pointer;
 
@@ -282,7 +288,6 @@
 
   &__submit {
     width: 100%;
-    margin-top: 24px;
   }
 }
 

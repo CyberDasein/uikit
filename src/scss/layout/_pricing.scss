@@ -78,27 +78,13 @@
       pointer-events: none;
       background-size: 90%;
       background-position-y: 30%;
+
+      @media (max-width: 1280px) {
+        background-size: 140%;
+        background-position-y: 0;
+      }
     }
 
-    &::after {
-      // content: '';
-      // position: absolute;
-      // width: 150px;
-      // height: 150px;
-      // inset: 0;
-      // background-image: url("../img/cursor.webp");
-      // background-size: contain;
-      // background-repeat: no-repeat;
-      // pointer-events: none;
-      // top: 50%;
-      // left: 25%;
-      // transition: all 0.5s ease;
-      // z-index: 0;
-
-      // @media (max-width: $bp-mobile) {
-      //   display: none;
-      // }
-    }
   }
 
   &__audit-title {

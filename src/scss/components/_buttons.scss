@@ -14,15 +14,34 @@
   transition: all 0.25s ease;
 
   &--primary {
+    position: relative;
+    isolation: isolate;
     background-color: $color-primary;
     border: 1px solid transparent;
     color: #fff;
 
-    &:hover {
-      background-color: $color-primary-dark;
+    &::before {
+      content: '';
+      position: absolute;
+      // Покрываем также прозрачную рамку кнопки.
+      inset: -1px;
+      z-index: -1;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #63D9FF 0%, #054BCE 100%) border-box no-repeat;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    &:hover::before {
+      opacity: 1;
     }
     &:active {
       background-color: $color-primary-dark-active;
+
+      &::before {
+        opacity: 0;
+      }
     }
   }
 }
@@ -33,7 +52,7 @@
   color: $palette-black;
 
   &:hover {
-    background: $palette-off-white;
+    background: #4D525F;
   }
 }
 
