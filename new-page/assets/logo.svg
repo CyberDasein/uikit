@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 153 38" fill="none">
+  <defs>
+    <linearGradient id="a" x1="56.9" y1="22.58" x2="65.96" y2="14.63" gradientUnits="userSpaceOnUse"><stop stop-color="#70E9FF"/><stop offset="1" stop-color="#015AFF"/></linearGradient>
+    <linearGradient id="b" x1="66.33" y1="24.17" x2="75.39" y2="16.22" gradientUnits="userSpaceOnUse"><stop stop-color="#70E9FF"/><stop offset="1" stop-color="#015AFF"/></linearGradient>
+    <filter id="blur" x="36" y="0" width="45" height="38" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="2"/></filter>
+  </defs>
+  <path fill="#1E1E1E" d="M1.14453 20.9049V10.7451H9.30102V20.2753C9.30102 22.8797 10.4458 25.9992 15.8262 25.9992C21.1208 25.9992 22.3228 22.8797 22.3228 20.2753V10.7451H30.4506V20.9049C30.4506 25.0261 28.4759 32.3813 16.4272 32.3813H15.2824C2.89031 32.3813 1.14453 25.0261 1.14453 20.9049ZM41.0546 10.7451V32.0378H32.9553V10.7451H41.0546Z"/>
+  <path fill="url(#a)" filter="url(#blur)" d="M70.0228 11.2393L60.9499 32.9513L57.7157 22.4461L47.5586 18.2453L70.0228 11.2393Z"/>
+  <path fill="url(#b)" d="M79.4526 12.8296L70.3797 34.5415L67.1456 24.0365L56.9883 19.8355L79.4526 12.8296Z"/>
+  <path fill="#1E1E1E" d="M93.2919 32.0378H85.1641V10.7451H93.2919V19.1592L103.767 10.7451H113.869L101.477 20.4184L114.27 32.0378H103.681L93.2919 22.5076V32.0378ZM123.196 10.7451V32.0378H115.097V10.7451H123.196ZM134.469 32.0378V16.5548H125.283V10.7451H151.784V16.5548H142.597V32.0378H134.469Z"/>
+</svg>

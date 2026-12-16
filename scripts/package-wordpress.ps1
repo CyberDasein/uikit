@@ -1,6 +1,7 @@
 param(
     [Parameter(Mandatory = $true)][string]$ThemePath,
-    [Parameter(Mandatory = $true)][string]$ArchivePath
+    [Parameter(Mandatory = $true)][string]$ArchivePath,
+    [switch]$ThemeUpdate
 )
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression
@@ -37,11 +38,21 @@ try {
             throw "Invalid ZIP path: $($entry.FullName)"
         }
     }
-    foreach ($required in @('style.css', 'index.php', 'functions.php', 'front-page.php', 'landing-title.php', 'landing-description.php', 'inc/request-form.php')) {
+    $requiredFiles = @('landing.php', 'inc/request-handler.php', 'inc/service-page.php', 'inc/service-seo.php', 'inc/navigation.html')
+    if ($ThemeUpdate) {
+        $requiredFiles += @('load.php', 'inc/setup.php', 'assets/index.js', 'assets/service.css', 'assets/menu.css', 'assets/hero.webp')
+    } else {
+        $requiredFiles += @(
+            'style.css', 'index.php', 'functions.php', 'front-page.php', 'landing-title.php', 'landing-description.php',
+            'inc/request-form.php', 'request.php', 'assets/landing-pod-klyuch/hero.webp'
+        )
+    }
+    foreach ($required in $requiredFiles) {
         if ($null -eq $zipFile.GetEntry("$themeName/$required")) {
             throw "Missing theme file: $themeName/$required"
         }
     }
+    if ($ThemeUpdate) { return }
     $reader = [System.IO.StreamReader]::new($zipFile.GetEntry("$themeName/style.css").Open())
     try {
         if ($reader.ReadToEnd() -notmatch '(?m)^Theme Name:\s*\S') {

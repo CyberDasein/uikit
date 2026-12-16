@@ -1,0 +1,17 @@
+/* Пункт услуги длиннее прежней ссылки на примеры. */
+#header-nav a[aria-current="page"] { color: #015aff; }
+@media (min-width: 1025px) and (max-width: 1311px) {
+  .header__inner { padding-inline: 24px; }
+  .header__logo, .header .btn { flex-shrink: 0; }
+  #header-nav { gap: 14px; font-size: 14px; }
+}
+@media (min-width: 1025px) and (max-width: 1160px) {
+  .profit-card, .why-card { padding-inline: 20px; }
+}
+@media (max-width: 1024px) {
+  #header-nav { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; }
+}
+.privacy-policy main.section { overflow-wrap: anywhere; hyphens: auto; }

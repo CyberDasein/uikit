@@ -15,39 +15,37 @@
   .container {
     max-width: 100%;
   }
+}
 
+@media (max-width: $container-max + 2 * $container-pad - 1px) {
   .header__inner {
     padding-inline: 28px;
   }
-}
 
-@media (max-width: 1024px) {
   .nav {
-    gap: 18px;
+    gap: 14px;
 
     a {
       font-size: 14px;
     }
   }
+}
 
-  .header__inner {
-    gap: 20px;
-  }
+@media (min-width: 1025px) and (max-width: 1160px) {
+  .profit-card, .why-card { padding-inline: 20px; }
+}
 
-  .header .btn {
-    flex-shrink: 0;
-    padding-inline: 18px;
-  }
-
+@media (max-width: 1024px) {
   .pricing__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 1024px) {
+@media (max-width: $bp-header-menu) {
   .header__inner {
     position: relative;
     justify-content: flex-start;
+    gap: 20px;
   }
 
   .header__logo {
@@ -61,25 +59,26 @@
 
   .header .btn {
     order: 2;
+    flex-shrink: 0;
+    padding-inline: 18px;
   }
 
   .nav {
     position: absolute;
     top: calc(100% + 12px);
-    left: 50%;
-    right: auto;
+    left: 0;
     z-index: 999;
     display: flex;
     flex-direction: column;
     gap: 0;
-    width: calc(100vw - 48px);
+    width: 100%;
     box-sizing: border-box;
     padding: 8px 24px 14px;
     border-radius: 24px;
     background-color: $palette-off-white;
     opacity: 0;
     visibility: hidden;
-    transform: translateX(-50%) translateY(-12px) scale(0.98);
+    transform: translateY(-12px) scale(0.98);
     transform-origin: top center;
     transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
 
@@ -109,7 +108,7 @@
   .header__inner.is-menu-open .nav {
     opacity: 1;
     visibility: visible;
-    transform: translateX(-50%) translateY(0) scale(1);
+    transform: translateY(0) scale(1);
   }
 
   .header__inner.is-menu-open .nav a {
@@ -257,20 +256,12 @@
 
   .nav {
     top: calc(100% + 10px);
-    left: 50%;
-    right: auto;
-    width: calc(100vw - 40px);
     padding: 8px 20px 14px;
-    transform: translateX(-50%) translateY(-12px) scale(0.98);
 
     a {
       flex-shrink: 0;
       font-size: 15px;
     }
-  }
-
-  .header__inner.is-menu-open .nav {
-    transform: translateX(-50%) translateY(0) scale(1);
   }
 
   .hero {
@@ -803,10 +794,6 @@
     margin-right: 0;
   }
 
-  .nav {
-    width: calc(100vw - 32px);
-  }
-
   .header__logo img {
     height: 32px;
   }
@@ -908,6 +895,6 @@
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: 0s !important;
   }
 }

@@ -2,6 +2,7 @@
 defined( 'ABSPATH' ) || exit;
 
 require_once get_theme_file_path( '/inc/request-form.php' );
+require_once get_theme_file_path( '/inc/service-page.php' );
 
 function uikit_landing_setup() {
     add_theme_support( 'title-tag' );
@@ -21,7 +22,7 @@ function uikit_landing_assets() {
 add_action( 'wp_enqueue_scripts', 'uikit_landing_assets' );
 
 function uikit_landing_module_tag( $tag, $handle ) {
-    if ( strpos( $handle, 'uikit-landing-' ) !== 0 ) {
+    if ( ! preg_match( '/^uikit-landing-\d+$/D', $handle ) ) {
         return $tag;
     }
     $tag = preg_replace( '/\s+type=([\'"])[^\'"]*\1/i', '', $tag );

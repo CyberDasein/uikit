@@ -2,6 +2,7 @@ import { resolve, dirname } from "path";
 import { fileURLToPath } from "url";
 import { defineConfig } from "vite";
 import { ViteImageOptimizer } from "vite-plugin-image-optimizer";
+import { servicePage } from "./scripts/service-page.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -15,6 +16,7 @@ export default defineConfig({
     open: true,
   },
   plugins: [
+    servicePage(),
     ViteImageOptimizer({
       // конвертация растровых картинок в WebP
       test: /\.(jpe?g|png|gif|tiff|webp|svg)$/i,

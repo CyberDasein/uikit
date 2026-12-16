@@ -7,6 +7,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    column-gap: 16px;
     padding: 24px 40px;
     background-color: $palette-off-white;
     border-radius: 100px;
@@ -42,9 +43,20 @@
 
 .nav {
   display: flex;
-  gap: 32px;
+  gap: 20px;
 
-  a:hover {
+  a:hover, a[aria-current="page"] {
     color: $color-primary;
+  }
+}
+
+@media (min-width: $bp-header-menu + 1px) {
+  .header__logo,
+  .header .btn {
+    flex-shrink: 0;
+  }
+
+  .nav a {
+    white-space: nowrap;
   }
 }

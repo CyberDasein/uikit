@@ -1,6 +1,7 @@
 import "../scss/main.scss";
 import "./animation"
 import "./mobile-sliders";
+import "./service-page";
 
 // Мобильное меню header
 const headerInner = document.querySelector(".header__inner");
@@ -344,7 +345,9 @@ requestForm?.addEventListener("submit", async (e) => {
 
   const ajaxUrl = window.uikitRequest?.ajaxUrl;
   if (!ajaxUrl) {
-    requestStatus("Не удалось отправить заявку. Свяжитесь с нами через контакты рядом.");
+    requestStatus(location.protocol === "file:"
+      ? "В локальном просмотре отправка отключена. Заявки отправляются на сайте WordPress."
+      : "Не удалось отправить заявку. Свяжитесь с нами через контакты рядом.");
     return;
   }
   const data = new FormData(requestForm);
@@ -372,6 +375,7 @@ requestForm?.addEventListener("submit", async (e) => {
     const result = await requestResponse(await fetch(ajaxUrl, { ...options, body: data }));
     sent = true;
     requestForm.reset();
+    requestForm.dispatchEvent(new Event("request:sent"));
     requestStatus(result?.message || "Заявка отправлена. Мы свяжемся с вами в ближайшее время.", "success");
   } catch (error) {
     requestStatus(error.name === "AbortError"

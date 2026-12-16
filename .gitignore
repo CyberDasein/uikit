@@ -1,4 +1,6 @@
 node_modules/
 dist/
+/index.html
+/landing-pod-klyuch.html
 wordpress-build/
 .DS_Store
