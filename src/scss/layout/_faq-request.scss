@@ -318,6 +318,7 @@
 
     &::placeholder {
       color: $palette-gray-light;
+      font-size: 14px;
     }
 
     &:focus {
@@ -333,5 +334,11 @@
   textarea {
     resize: vertical;
     min-height: 80px;
+    font: inherit;
+
+    &::placeholder {
+      color: $palette-gray-dark;
+      font-size: 14px;
+    }
   }
 }

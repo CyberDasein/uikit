@@ -33,7 +33,8 @@ function submit() {
     $raw_name    = post_value( 'name' );
     $raw_contact = post_value( 'contact' );
     $raw_comment = post_value( 'comment' );
-    $site        = $landing ? '' : post_value( 'site' );
+    // В письме адрес — обычный текст. Сохраняем домены без схемы и кодированные части URL.
+    $site        = $landing ? '' : wp_strip_all_tags( wp_check_invalid_utf8( post_value( 'site' ) ), true );
     $method      = post_value( 'contact_method' );
     $consent     = post_value( 'consent' );
     $name        = sanitize_text_field( $raw_name );
@@ -55,9 +56,6 @@ function submit() {
         $errors['contact'] = 'Укажите ник в Telegram: от 5 до 32 букв, цифр или знаков подчёркивания.';
     } elseif ( $method === 'whatsapp' && ! preg_match( '/^7[0-9]{10}$/D', preg_replace( '/[^0-9]/', '', $contact ) ) ) {
         $errors['contact'] = 'Укажите номер в формате +7 (999) 999-99-99.';
-    }
-    if ( $site !== '' && ( strlen( $site ) > 2048 || ! filter_var( $site, FILTER_VALIDATE_URL ) || ! in_array( strtolower( (string) wp_parse_url( $site, PHP_URL_SCHEME ) ), array( 'http', 'https' ), true ) ) ) {
-        $errors['site'] = 'Укажите ссылку на сайт, начиная с https:// или http://.';
     }
     if ( value_length( $raw_comment ) > 2000 ) {
         $errors['comment'] = 'Сократите комментарий до 2000 символов.';
@@ -91,7 +89,7 @@ function submit() {
         'Контакт: ' . $contact,
     );
     if ( ! $landing ) {
-        $lines[] = 'Сайт: ' . ( $site !== '' ? esc_url_raw( $site, array( 'http', 'https' ) ) : 'Не указан' );
+        $lines[] = 'Сайт: ' . ( $site !== '' ? $site : 'Не указан' );
     } else {
         $source = function_exists( 'uikit_service_page_url' ) ? uikit_service_page_url() : '';
         $source = $source ?: home_url( '/landing-pod-klyuch/' );

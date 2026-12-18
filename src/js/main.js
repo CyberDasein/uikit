@@ -3,6 +3,11 @@ import "./animation"
 import "./mobile-sliders";
 import "./service-page";
 
+// Предложение действует по 25 декабря включительно, по времени Екатеринбурга.
+if (Date.now() < Date.parse("2026-12-26T00:00:00+05:00")) {
+  document.querySelectorAll("[data-new-year]").forEach(item => item.hidden = false);
+}
+
 // Мобильное меню header
 const headerInner = document.querySelector(".header__inner");
 const headerBurger = document.querySelector(".header__burger");

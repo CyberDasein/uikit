@@ -32,6 +32,8 @@ export function serviceRequest(home, intro, shared = false) {
   return requestSection(home)
     .replace(introPattern, (_, audit) => slot(intro.trim(), audit))
     .replace(sitePattern, (_, field) => shared ? `<?php if ( empty( $args['landing'] ) ) : ?>${field}<?php endif; ?>` : '')
+    .replace(/(<textarea\b[^>]*placeholder=")([^"]+)"/, (_, start, audit) =>
+      start + slot('Подробно опишите задачу и укажите желаемую дату запуска', audit) + '"')
     .replace(/<!-- request:(title|heading|context) -->/g, (_, key) => slot(requestSlots[key]));
 }
 

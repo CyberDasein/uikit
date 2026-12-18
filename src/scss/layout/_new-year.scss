@@ -1,0 +1,88 @@
+@use '../abstracts/variables' as *;
+
+.hero__offer:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  min-height: 36px;
+  margin: -53px auto 17px;
+  color: $color-primary-dark;
+  font-size: 15px;
+  font-weight: 700;
+
+  @media (max-width: 992px) {
+    margin: -42px auto 6px;
+    font-size: clamp(12px, 3.5vw, 14px);
+    gap: 5px;
+  }
+}
+
+.pricing__offer:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding: 24px;
+  border-radius: 20px;
+  background: linear-gradient(110deg, $palette-white 55%, #e1edff);
+  text-align: left;
+
+  h3 {
+    margin-bottom: 8px;
+    font-size: 20px;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  h3 span,
+  a {
+    color: $color-primary-dark;
+  }
+
+  p + p {
+    margin-top: 4px;
+  }
+
+  a {
+    flex-shrink: 0;
+    padding-block: 8px;
+    font-weight: 700;
+  }
+
+  @media (max-width: $bp-tablet) {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+    gap: 8px;
+
+    h3 {
+      font-size: 18px;
+    }
+  }
+
+  @media (max-width: 700px) {
+    max-width: 480px;
+    margin-inline: auto;
+  }
+}
+
+.hero__offer:hover,
+.pricing__offer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.price-card__discount {
+  padding: 4px 9px;
+  border-radius: 20px;
+  background: $palette-blue;
+  color: $palette-white;
+  font: 800 14px/1.3 $font-main;
+  vertical-align: middle;
+  white-space: nowrap;
+}
